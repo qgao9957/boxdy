@@ -68,8 +68,8 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 <body>
 <header>
   <div class="brand">
-    <div class="logo">SG</div>
-    <div><h1>SubGate</h1><p>Clash · sing-box · 单节点链接 → 一个订阅</p></div>
+    <div class="logo">BD</div>
+    <div><h1>boxdy</h1><p>Clash · sing-box · 单节点链接 → 一个订阅</p></div>
   </div>
   <div class="actions">
     <span class="tag" id="portTag">端口 —</span>
@@ -283,7 +283,7 @@ load().catch(e => toast('加载失败：' + e.message));
 
 
 class _PanelHandler(BaseHTTPRequestHandler):
-    server_version = "SubGate-Panel"
+    server_version = "boxdy-Panel"
     protocol_version = "HTTP/1.1"
 
     store: Store = None
@@ -325,7 +325,7 @@ class _PanelHandler(BaseHTTPRequestHandler):
         self._send(
             401,
             {"error": "需要登录"},
-            extra={"WWW-Authenticate": 'Basic realm="SubGate"'},
+            extra={"WWW-Authenticate": 'Basic realm="boxdy"'},
         )
         return False
 
@@ -349,7 +349,7 @@ class _PanelHandler(BaseHTTPRequestHandler):
         if path == "/":
             if not self._require_auth():
                 return
-            html = PAGE.replace("__TITLE__", str(self.store.config.get("panel.title") or "SubGate"))
+            html = PAGE.replace("__TITLE__", str(self.store.config.get("panel.title") or "boxdy"))
             self._send(200, html, "text/html; charset=utf-8")
             return
 
@@ -548,7 +548,7 @@ class PanelServer:
         self.httpd.serve_forever()
 
     def start_thread(self) -> threading.Thread:
-        thread = threading.Thread(target=self.serve_forever, name="subgate-panel", daemon=True)
+        thread = threading.Thread(target=self.serve_forever, name="boxdy-panel", daemon=True)
         thread.start()
         return thread
 
