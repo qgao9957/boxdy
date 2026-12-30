@@ -1,4 +1,4 @@
-"""SubGate 核心功能测试（只用标准库 unittest）。
+"""boxdy 核心功能测试（只用标准库 unittest）。
 
     python -m unittest discover -s tests -v
 """
@@ -431,7 +431,7 @@ class TestEndToEnd(unittest.TestCase):
                 if needle:
                     self.assertIn(needle, body)
             with urllib.request.urlopen(base + "/", timeout=5) as response:
-                self.assertIn("SubGate", response.read().decode())
+                self.assertIn("boxdy", response.read().decode())
         finally:
             server.shutdown()
 
@@ -456,7 +456,7 @@ class TestEndToEnd(unittest.TestCase):
                 nodes = json.loads(response.read().decode())
             self.assertEqual(len(nodes), 4)
             with urllib.request.urlopen(base + "/", timeout=5) as response:
-                self.assertIn("SubGate", response.read().decode())
+                self.assertIn("boxdy", response.read().decode())
         finally:
             server.shutdown()
 
