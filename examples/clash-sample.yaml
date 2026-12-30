@@ -1,4 +1,4 @@
-# 示例：Clash / mihomo 订阅（SubGate 能识别 block 与 flow 两种写法）
+# 示例：Clash / mihomo 订阅（boxdy 能识别 block 与 flow 两种写法）
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -16,7 +16,7 @@ proxies:
       headers:
         Host: trojan.example.com
 
-  # type: http2 会被 SubGate 当作 naive 的别名（等价 naive+https）
+  # type: http2 会被 boxdy 当作 naive 的别名（等价 naive+https）
   - {name: "示例-Naive-HTTP2", type: http2, server: naive.example.com, port: 443, username: u, password: p, sni: naive.example.com}
 
   # 也可以直接写 naive
