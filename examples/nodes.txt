@@ -1,0 +1,8 @@
+http2://demo:demo@naive.example.com:443#示例-Naive-HTTP2
+naive+quic://demo:demo@naive.example.com:8443?sni=naive.example.com#示例-Naive-H3
+ss://YWVzLTEyOC1nY206ZGVtbw@ss.example.com:8388#示例-SS
+trojan://demo@trojan.example.com:443?sni=trojan.example.com&type=ws&path=%2Fws#示例-Trojan
+vmess://eyJ2IjogIjIiLCAicHMiOiAi56S65L6LLVZNZXNzIiwgImFkZCI6ICJ2bWVzcy5leGFtcGxlLmNvbSIsICJwb3J0IjogIjQ0MyIsICJpZCI6ICIxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUiLCAiYWlkIjogIjAiLCAic2N5IjogImF1dG8iLCAibmV0IjogIndzIiwgInR5cGUiOiAibm9uZSIsICJob3N0IjogInZtZXNzLmV4YW1wbGUuY29tIiwgInBhdGgiOiAiL3dzIiwgInRscyI6ICJ0bHMiLCAic25pIjogInZtZXNzLmV4YW1wbGUuY29tIn0=
+vless://11111111-2222-3333-4444-555555555555@vless.example.com:443?encryption=none&security=tls&sni=vless.example.com&type=ws&path=%2Fws#示例-VLESS
+hysteria2://demo@hy2.example.com:8443?sni=hy2.example.com&insecure=1#示例-Hy2
+tuic://11111111-2222-3333-4444-555555555555:demo@tuic.example.com:443?alpn=h3&sni=tuic.example.com&congestion_control=bbr#示例-TUIC

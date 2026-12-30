@@ -1,0 +1,43 @@
+{
+  "log": { "level": "info" },
+  "outbounds": [
+    {
+      "type": "naive",
+      "tag": "示例-Naive",
+      "server": "naive.example.com",
+      "server_port": 443,
+      "username": "u",
+      "password": "p",
+      "tls": { "enabled": true, "server_name": "naive.example.com" }
+    },
+    {
+      "type": "http2",
+      "tag": "示例-Naive-HTTP2-别名",
+      "server": "naive2.example.com",
+      "server_port": 443,
+      "username": "u",
+      "password": "p",
+      "tls": { "enabled": true, "server_name": "naive2.example.com" }
+    },
+    {
+      "type": "vless",
+      "tag": "示例-VLESS",
+      "server": "vless.example.com",
+      "server_port": 443,
+      "uuid": "11111111-2222-3333-4444-555555555555",
+      "tls": { "enabled": true, "server_name": "vless.example.com" },
+      "transport": { "type": "ws", "path": "/ws", "headers": { "Host": "vless.example.com" } }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "示例-Hy2",
+      "server": "hy2.example.com",
+      "server_port": 8443,
+      "password": "demo",
+      "tls": { "enabled": true, "server_name": "hy2.example.com" }
+    },
+    { "type": "selector", "tag": "proxy", "outbounds": ["示例-Naive", "示例-VLESS"] },
+    { "type": "direct", "tag": "direct" }
+  ],
+  "route": { "final": "proxy" }
+}

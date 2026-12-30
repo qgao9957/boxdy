@@ -1,0 +1,46 @@
+# 示例：Clash / mihomo 订阅（SubGate 能识别 block 与 flow 两种写法）
+mixed-port: 7890
+allow-lan: true
+mode: rule
+
+proxies:
+  - name: "示例-Trojan"
+    type: trojan
+    server: trojan.example.com
+    port: 443
+    password: "demo"
+    sni: trojan.example.com
+    udp: true
+    ws-opts:
+      path: /ws
+      headers:
+        Host: trojan.example.com
+
+  # type: http2 会被 SubGate 当作 naive 的别名（等价 naive+https）
+  - {name: "示例-Naive-HTTP2", type: http2, server: naive.example.com, port: 443, username: u, password: p, sni: naive.example.com}
+
+  # 也可以直接写 naive
+  - name: "示例-Naive"
+    type: naive
+    server: naive.example.com
+    port: 8443
+    username: u
+    password: p
+    sni: naive.example.com
+
+  - name: "示例-SS"
+    type: ss
+    server: ss.example.com
+    port: 8388
+    cipher: aes-128-gcm
+    password: "demo"
+    udp: true
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies: [示例-Trojan, 示例-Naive-HTTP2, 示例-SS]
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
