@@ -53,7 +53,7 @@ def _index_html(endpoints: dict, summary: dict) -> str:
     return """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SubGate 订阅</title>
+<title>boxdy 订阅</title>
 <style>
 body{margin:0;padding:32px;background:#0f1115;color:#e6e8ee;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 h1{font-size:20px;margin:0 0 6px}
@@ -64,7 +64,7 @@ th{color:#8b93a3;font-weight:500}
 a{color:#5aa9ff;text-decoration:none;word-break:break-all}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#1f2937;color:#9aa3b2;font-size:12px}
 </style></head><body>
-<h1>SubGate 订阅入口</h1>
+<h1>boxdy 订阅入口</h1>
 <p>节点总数：<b>%(total)s</b> &nbsp;<span class="badge">端口 %(port)s</span></p>
 <table><thead><tr><th>客户端</th><th>订阅地址</th></tr></thead><tbody>
 %(rows)s
@@ -79,7 +79,7 @@ a{color:#5aa9ff;text-decoration:none;word-break:break-all}
 
 
 class _Handler(BaseHTTPRequestHandler):
-    server_version = "SubGate"
+    server_version = "boxdy"
     protocol_version = "HTTP/1.1"
 
     store: Store = None  # 由 _make_handler 注入
@@ -99,7 +99,7 @@ class _Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def _extra_headers(self) -> dict:
-        headers = {"Server": "SubGate"}
+        headers = {"Server": "boxdy"}
         interval = self.store.config.get("sub.update_interval")
         if interval:
             headers["Profile-Update-Interval"] = int(interval)
@@ -191,7 +191,7 @@ class SubServer:
         self.httpd.serve_forever()
 
     def start_thread(self) -> threading.Thread:
-        thread = threading.Thread(target=self.serve_forever, name="subgate-sub", daemon=True)
+        thread = threading.Thread(target=self.serve_forever, name="boxdy-sub", daemon=True)
         thread.start()
         return thread
 

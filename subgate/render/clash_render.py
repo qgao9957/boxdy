@@ -209,7 +209,7 @@ def _build_groups(names, cfg: dict) -> list:
 def _header(stats: dict, extra: str = "") -> str:
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     lines = [
-        "# SubGate 聚合订阅 · clash / mihomo",
+        "# boxdy 聚合订阅 · clash / mihomo",
         "# 生成时间: %s" % stamp,
         "# 节点: %d 个（协议: %s）" % (
             stats.get("rendered", 0),
