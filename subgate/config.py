@@ -20,7 +20,7 @@ DEFAULT_CONFIG = {
         "port": DEFAULT_PANEL_PORT,
         "username": "",
         "password": "",
-        "title": "SubGate",
+        "title": "boxdy",
     },
     "sub": {
         "host": "0.0.0.0",
