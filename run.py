@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SubGate 启动脚本。
+"""boxdy 启动脚本。
 
     python run.py serve          # 面板 3316 + 订阅 3317
     python run.py refresh        # 只拉取订阅、生成 wbdy 文件
