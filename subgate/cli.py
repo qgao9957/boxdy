@@ -77,7 +77,7 @@ def cmd_serve(args) -> int:
 
         threading.Thread(target=loop, name="subgate-timer", daemon=True).start()
 
-    print("SubGate %s 已启动" % __version__)
+    print("boxdy %s 已启动" % __version__)
     print("  面板:    http://127.0.0.1:%d" % cfg.panel_port)
     print("  订阅服务: http://127.0.0.1:%d/clash  (singbox / base64 / links)" % cfg.sub_port)
     print("  输出目录: %s" % cfg.output_dir)
@@ -177,7 +177,7 @@ def cmd_links(args) -> int:
 
 # --------------------------------------------------------------------------- #
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="subgate", description="SubGate · 多源订阅聚合网关")
+    parser = argparse.ArgumentParser(prog="subgate", description="boxdy · 多源订阅聚合网关")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="项目目录")
     sub = parser.add_subparsers(dest="command")
 
