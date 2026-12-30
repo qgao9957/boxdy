@@ -1,0 +1,74 @@
+{
+  "panel": {
+    "host": "0.0.0.0",
+    "port": 3316,
+    "username": "",
+    "password": "",
+    "title": "SubGate"
+  },
+  "sub": {
+    "host": "0.0.0.0",
+    "port": 3317,
+    "output_dir": "wbdy",
+    "token": "",
+    "public_base": "",
+    "update_interval": 6,
+    "userinfo": ""
+  },
+  "refresh": {
+    "interval": 900,
+    "timeout": 15,
+    "ua": "clash.meta/1.19.4",
+    "max_nodes": 0
+  },
+  "naming": {
+    "prefix": "",
+    "suffix": "",
+    "template": "",
+    "dedupe": true
+  },
+  "render": {
+    "clash": {
+      "enabled": true,
+      "full_config": true,
+      "include_naive": false,
+      "mixed_port": 7890,
+      "allow_lan": true,
+      "select_group": "🚀 节点选择",
+      "auto_group": "♻️ 自动选择",
+      "test_url": "https://www.gstatic.com/generate_204",
+      "test_interval": 300,
+      "rules": []
+    },
+    "singbox": {
+      "enabled": true,
+      "full_config": true
+    },
+    "links": {
+      "enabled": true
+    }
+  },
+  "sources": [
+    {
+      "id": "demo-clash",
+      "remark": "示例 Clash 订阅",
+      "kind": "clash",
+      "url": "https://example.com/clash.yaml",
+      "enabled": true
+    },
+    {
+      "id": "demo-singbox",
+      "remark": "示例 sing-box 订阅（http2 会被当 naive 解析）",
+      "kind": "singbox",
+      "url": "https://example.com/singbox.json",
+      "enabled": true
+    },
+    {
+      "id": "demo-links",
+      "remark": "示例单节点链接（可填本地文件路径）",
+      "kind": "links",
+      "content": "http2://user:pass@naive.example.com:443#naive-示例\nss://YWVzLTEyOC1nY206cGFzcw%3D%3D@1.2.3.4:8388#ss-示例",
+      "enabled": true
+    }
+  ]
+}
